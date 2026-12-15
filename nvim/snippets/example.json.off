@@ -1,0 +1,15 @@
+{
+    "blog-post-header": {
+        "prefix": "post",
+        "body": [
+            "---",
+            "title: ${1:Post Title}",
+            "date: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
+            "tags: [${2:vim, lazyvim}]",
+            "---",
+            "",
+            "$0"
+        ],
+        "description": "Front matter for a markdown blog post"
+    }
+}

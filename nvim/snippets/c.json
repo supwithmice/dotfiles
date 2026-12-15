@@ -1,0 +1,21 @@
+{
+    "contest-starter": {
+        "prefix": "incl",
+        "body": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    $0",
+            "    return 0;",
+            "}"
+        ],
+        "description": "Basic program snippet for contests"
+    },
+    "debug-log": {
+        "prefix": "er",
+        "body": [
+            "fprintf(stderr, \"$1\\n\"$2);$0"
+        ],
+        "description": "Log to stderr"
+    }
+}

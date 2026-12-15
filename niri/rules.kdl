@@ -1,0 +1,176 @@
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+
+/////////////////////////
+// -- General rules -- //
+/////////////////////////
+//
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Floating
+window-rule {
+    match app-id=r#"google-chrome$"# title="^Picture-in-Picture$"
+    match app-id="^rquickshare$"
+    match app-id="^org.gnome.seahorse.Application$"
+    match app-id="^Google Accounts - Google Chrome$"
+    match app-id="^io.github.diegopvlk.Cine$"
+    match app-id="^dev.noctalia.luciole"
+    match app-id="^org.nomacs.ImageLounge$"
+    match app-id="^mpv$"
+    match app-id="^blueman-manager$"
+    match app-id="^steam$" title="^Friends List$"
+    match app-id="^io.github.nozwock.Packet$"
+    match title="^windows$"
+    match title="^jolt$"
+    match app-id="^org.prismlauncher.PrismLauncher$"
+	
+
+    open-floating true
+    default-column-width {}
+    default-window-height {}
+}
+
+// Blur
+window-rule {
+    match app-id="^kitty$"
+    match app-id="^code$"
+    match app-id="^dev.noctalia.luciole"
+    match app-id="^org.telegram.desktop$"
+
+    draw-border-with-background false
+    opacity 0.88
+    background-effect {
+        blur true
+        xray false
+    }
+}
+layer-rule { 
+    match namespace="^noctalia-desktop-widget-audio_visualizer"
+    // exclude namespace="bar"
+    opacity 0.5
+}
+
+// Tearing
+window-rule {
+    // match app-id="^steam_app_"
+    match app-id="^osu!" is-focused=true
+    default-column-width {proportion 1.0;}
+    default-window-height {proportion 1.0;}
+
+    // match app-id="^Minecraft" is-focused=true
+    // match app-id="^steam_app_" is-focused=true
+
+    allow-tearing true
+}
+
+// Column width 1.0
+window-rule {
+    match app-id="^google-chrome$"
+    match app-id="^lmms$"
+    match app-id="^Spotify$"
+
+    default-column-width { proportion 1.0; }
+}
+
+// Column width 0.8
+window-rule {
+    match app-id="^steam$"
+    match app-id="^discord$"
+    match app-id="^code$"
+
+    default-column-width { proportion 0.8; }
+}
+
+// Column width 0.66667
+window-rule {
+    match app-id="^org.telegram.desktop$"
+    match app-id="^dev.noctalia.luciole"
+    match title="^jolt$"
+
+    default-column-width { proportion 0.66667; }
+}
+
+// Column width 0.33333
+window-rule {
+    match app-id="^org.pulseaudio.pavucontrol$"
+    match title="^windows$"
+    match app-id="^clash-verge$"
+
+    default-column-width { proportion 0.33333; }
+}
+
+// Column width 0.25
+window-rule {
+    match app-id="^steam$" title="^Friends List$"
+
+    default-column-width { proportion 0.25; }
+}
+
+// Window height 0.8
+window-rule {
+    match app-id="^dev.noctalia.luciole"
+    match title="^windows$"
+    match title="^jolt$"
+
+
+    default-window-height { proportion 0.8; }
+}
+
+// Window height 0.6
+window-rule {
+    match app-id="^xdg-desktop-portal-gtk$"
+
+    default-window-height { proportion 0.6; }
+}
+
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+
+/////////////////////////
+// -- Per app rules -- //
+/////////////////////////
+
+// Noctalia
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Davinci Resolve
+/-window-rule {
+    match app-id="^resolve$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^java$" title="^Cristalix$"
+
+    open-floating true
+    default-column-width { fixed 1220; }
+    default-window-height { fixed 650; }
+
+}
+
+// Telegram
+window-rule {
+    match app-id="^org.telegram.desktop$" title="^Media viewer$"
+    default-column-width { proportion 0.7;}
+    default-window-height { proportion 0.7; }
+	open-fullscreen false
+	open-floating true
+}
